@@ -1,0 +1,88 @@
+services:
+  postgres:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    ports:
+      - "${POSTGRES_HOST_PORT:-5432}:5432"
+    env_file:
+      - ./env/postgres.env
+    volumes:
+      - postgres_data:/var/lib/postgresql
+      - ./postgres/initdb:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - |-
+          for db in $${REQUIRED_DBS}; do
+            psql -h 127.0.0.1 \
+              -U "$${POSTGRES_USER}" \
+              -d "$${db}" \
+              -v ON_ERROR_STOP=1 \
+              -c "SELECT 1" \
+              >/dev/null || exit 1
+          done
+      interval: 5s
+      timeout: 5s
+      retries: 5
+      start_period: 1m
+
+  seaweedfs:
+    image: chrislusf/seaweedfs:4.48
+    restart: unless-stopped
+    ports:
+      - "${SEAWEEDFS_S3_HOST_PORT:-8333}:8333"
+      - "${SEAWEEDFS_ADMIN_HOST_PORT:-23646}:23646"
+      - "${SEAWEEDFS_FILER_HOST_PORT:-8888}:8888"
+    env_file:
+      - ./env/seaweedfs.env
+    volumes:
+      - seaweed_data:/data
+
+  qdrant:
+    image: qdrant/qdrant:v1.20.2
+    restart: unless-stopped
+    ports:
+      - "${QDRANT_HOST_PORT:-6333}:6333"
+    volumes:
+      - qdrant_data:/qdrant/storage
+
+  litellm:
+    image: ghcr.io/berriai/litellm:v1.113.4@sha256:81d3e9bd0f7f2009b8da0fcf2c047f8b83b1dabbd040e62db613cb43ea597bed
+    restart: unless-stopped
+    ports:
+      - "${LITELLM_HOST_PORT:-4000}:4000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    env_file:
+      - ./env/litellm.env
+
+  mlflow:
+    image: ghcr.io/mlflow/mlflow:v3.18.1
+    restart: unless-stopped
+    ports:
+      - "${MLFLOW_HOST_PORT:-5000}:5000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      seaweedfs:
+        condition: service_started
+    env_file:
+      - ./env/mlflow.env
+    command:
+      - /bin/bash
+      - -c
+      - |
+        pip install --no-cache-dir "psycopg[binary]==3.3.10" "boto3==1.45.0" &&
+        mlflow server \
+          --host 0.0.0.0 \
+          --port 5000 \
+          --backend-store-uri "$${MLFLOW_BACKEND_STORE_URI}" \
+          --artifacts-destination "$${MLFLOW_ARTIFACTS_DESTINATION}" \
+          --serve-artifacts \
+          --allowed-hosts "*"
+
+volumes:
+  postgres_data:
+  seaweed_data:
+  qdrant_data:

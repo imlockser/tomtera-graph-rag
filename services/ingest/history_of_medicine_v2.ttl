@@ -1,0 +1,937 @@
+@prefix : <urn:webprotege:ontology:41381ddd-22ed-4cfc-b653-5453ffd329d3#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dct: <http://purl.org/dc/terms/> .
+
+# Revised ontology. Legacy IRIs are preserved, new resources use the ontology namespace.
+# Historic facts are intentionally selective and referenced; this is not clinical guidance.
+# Inverse assertions are explicitly included for read-only graph traversal without a reasoner.
+# Historical traditions can overlap. Period years are project bins, not universal definitions.
+# Deprecated legacy predicates remain discoverable for migration but have no assertions.
+
+<urn:webprotege:ontology:41381ddd-22ed-4cfc-b653-5453ffd329d3>
+    a owl:Ontology ;
+    owl:versionIRI <urn:webprotege:ontology:41381ddd-22ed-4cfc-b653-5453ffd329d3/v2> ;
+    owl:versionInfo "2.0" ;
+    rdfs:label "History of medicine — knowledge base"@en ;
+    rdfs:comment "Read-only seed graph for retrieval. Existing WebProtégé IRIs retained, with intentionally revised class/individual semantics. Dates of historical periods are project conventions, not universal chronology. Explicit sources describe resource-level evidence, not proof of every axiom."@en .
+
+skos:altLabel
+    a owl:AnnotationProperty .
+
+dct:source
+    a owl:AnnotationProperty .
+
+skos:broader
+    a owl:ObjectProperty .
+
+:Person
+    a owl:Class ;
+    rdfs:label "Person"@en ;
+    rdfs:label "Особа"@uk .
+
+<http://webprotege.stanford.edu/RRppdDjvUHQUbxuaAq8ZPwu>
+    a owl:Class ;
+    rdfs:label "Medical pioneer"@en ;
+    rdfs:label "Першопроходець медицини"@uk ;
+    skos:altLabel "Medical_Pioneer" ;
+    rdfs:subClassOf :Person .
+
+:HistoricalTopic
+    a owl:Class ;
+    rdfs:label "Historical topic"@en ;
+    rdfs:label "Історична тема"@uk .
+
+:HistoricalPeriod
+    a owl:Class ;
+    rdfs:label "Historical period"@en ;
+    rdfs:label "Історичний період"@uk ;
+    rdfs:subClassOf :HistoricalTopic .
+
+:MedicalTradition
+    a owl:Class ;
+    rdfs:label "Medical tradition"@en ;
+    rdfs:label "Медична традиція"@uk ;
+    rdfs:subClassOf :HistoricalTopic .
+
+<http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR>
+    a owl:Class ;
+    rdfs:label "Medical specialty or field"@en ;
+    rdfs:label "Медична спеціалізація або напрям"@uk ;
+    skos:altLabel "Type_of_Medicine" ;
+    rdfs:subClassOf :HistoricalTopic .
+
+:HistoricalEvent
+    a owl:Class ;
+    rdfs:label "Historical event"@en ;
+    rdfs:label "Історична подія"@uk .
+
+<http://webprotege.stanford.edu/RrutuHGXuyCH2hIc8h810Hq>
+    a owl:Class ;
+    rdfs:label "Medical discovery"@en ;
+    rdfs:label "Медичне відкриття"@uk ;
+    skos:altLabel "Famous_Medical_Discoveries" ;
+    rdfs:subClassOf :HistoricalEvent .
+
+:MedicalMilestone
+    a owl:Class ;
+    rdfs:label "Medical milestone"@en ;
+    rdfs:label "Медична історична віха"@uk ;
+    rdfs:subClassOf :HistoricalEvent .
+
+:MedicalPublication
+    a owl:Class ;
+    rdfs:label "Medical publication"@en ;
+    rdfs:label "Медична публікація"@uk .
+
+:PublicationEvent
+    a owl:Class ;
+    rdfs:label "Publication event"@en ;
+    rdfs:label "Подія публікації"@uk ;
+    rdfs:subClassOf :HistoricalEvent .
+
+:MedicalConcept
+    a owl:Class ;
+    rdfs:label "Medical concept"@en ;
+    rdfs:label "Медичне поняття"@uk .
+
+:MedicalProduct
+    a owl:Class ;
+    rdfs:label "Medical product"@en ;
+    rdfs:label "Медичний продукт"@uk ;
+    rdfs:subClassOf :MedicalConcept .
+
+:MedicalInstitution
+    a owl:Class ;
+    rdfs:label "Medical institution"@en ;
+    rdfs:label "Медична установа"@uk .
+
+:subPeriodOf
+    a owl:ObjectProperty ;
+    a owl:TransitiveProperty ;
+    rdfs:label "subperiod of"@en ;
+    rdfs:label "Підперіод"@uk ;
+    rdfs:domain :HistoricalPeriod ;
+    rdfs:range :HistoricalPeriod .
+
+:subSpecialtyOf
+    a owl:ObjectProperty ;
+    a owl:TransitiveProperty ;
+    rdfs:label "subfield of"@en ;
+    rdfs:label "Піднапрям"@uk ;
+    rdfs:domain <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> ;
+    rdfs:range <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> .
+
+:relatedTopic
+    a owl:ObjectProperty ;
+    rdfs:label "related topic"@en ;
+    rdfs:label "Пов’язана тема"@uk ;
+    rdfs:domain :HistoricalTopic ;
+    rdfs:range :HistoricalTopic .
+
+:associatedTradition
+    a owl:ObjectProperty ;
+    rdfs:label "associated medical tradition"@en ;
+    rdfs:label "Пов’язана медична традиція"@uk ;
+    rdfs:domain :Person ;
+    rdfs:range :MedicalTradition .
+
+:publicationTradition
+    a owl:ObjectProperty ;
+    rdfs:label "publication tradition"@en ;
+    rdfs:label "Традиція публікації"@uk ;
+    rdfs:domain :MedicalPublication ;
+    rdfs:range :MedicalTradition .
+
+<http://webprotege.stanford.edu/R1C4SZ2Yn1QuR4sbVJVnQjx>
+    a owl:ObjectProperty ;
+    rdfs:label "active during"@en ;
+    rdfs:label "Активний у період"@uk ;
+    skos:altLabel "BelongsIn" ;
+    rdfs:comment "Person is associated with a period through documented work; not a claim about their entire lifespan."@en ;
+    rdfs:domain :Person ;
+    rdfs:range :HistoricalPeriod ;
+    owl:inverseOf <http://webprotege.stanford.edu/RagNRAfzFoRZhaWyd53LnMZ> .
+
+<http://webprotege.stanford.edu/RagNRAfzFoRZhaWyd53LnMZ>
+    a owl:ObjectProperty ;
+    rdfs:label "has active pioneer"@en ;
+    rdfs:label "Має активного першопроходця"@uk ;
+    skos:altLabel "ContainsPioneer" ;
+    rdfs:domain :HistoricalPeriod ;
+    rdfs:range :Person .
+
+<http://webprotege.stanford.edu/Rz9ioIbXj0dmPUWpgiDiDvP>
+    a owl:ObjectProperty ;
+    rdfs:label "occurred during"@en ;
+    rdfs:label "Відбулася у період"@uk ;
+    skos:altLabel "WasDiscoveredDuring" ;
+    rdfs:comment "Historical event took place during a named period."@en ;
+    rdfs:domain :HistoricalEvent ;
+    rdfs:range :HistoricalPeriod ;
+    owl:inverseOf <http://webprotege.stanford.edu/RidYWqWAjOhApsf7nKTDmW9> .
+
+<http://webprotege.stanford.edu/RidYWqWAjOhApsf7nKTDmW9>
+    a owl:ObjectProperty ;
+    rdfs:label "contains historical event"@en ;
+    rdfs:label "Містить історичну подію"@uk ;
+    skos:altLabel "ContainsDiscovery" ;
+    rdfs:domain :HistoricalPeriod ;
+    rdfs:range :HistoricalEvent .
+
+<http://webprotege.stanford.edu/RFVrpD35X8bYPg5mmGzG5gb>
+    a owl:ObjectProperty ;
+    rdfs:label "has pioneer or contributor"@en ;
+    rdfs:label "Має першопроходця"@uk ;
+    skos:altLabel "hasPioneer" ;
+    rdfs:domain :HistoricalEvent ;
+    rdfs:range :Person ;
+    owl:inverseOf <http://webprotege.stanford.edu/RdWj3A3b8g2fiRx4mi0O3a7> .
+
+<http://webprotege.stanford.edu/RdWj3A3b8g2fiRx4mi0O3a7>
+    a owl:ObjectProperty ;
+    rdfs:label "contributed to event"@en ;
+    rdfs:label "Причетний до події"@uk ;
+    skos:altLabel "isThePioneerOf" ;
+    rdfs:domain :Person ;
+    rdfs:range :HistoricalEvent .
+
+<http://webprotege.stanford.edu/RQS5vb1rRcScrwXNGGShKSO>
+    a owl:ObjectProperty ;
+    rdfs:label "contributed to medical field"@en ;
+    rdfs:label "Зробив внесок у напрям"@uk ;
+    skos:altLabel "ContributedTo" ;
+    rdfs:domain :Person ;
+    rdfs:range <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> ;
+    owl:inverseOf <http://webprotege.stanford.edu/RLw8Zjwbfew2QhqxEnylffM> .
+
+<http://webprotege.stanford.edu/RLw8Zjwbfew2QhqxEnylffM>
+    a owl:ObjectProperty ;
+    rdfs:label "has associated pioneer"@en ;
+    rdfs:label "Має пов’язаного першопроходця"@uk ;
+    skos:altLabel "ExampleOfPioneer" ;
+    rdfs:domain <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> ;
+    rdfs:range :Person .
+
+:eventField
+    a owl:ObjectProperty ;
+    rdfs:label "event field"@en ;
+    rdfs:label "Напрям події"@uk ;
+    rdfs:domain :HistoricalEvent ;
+    rdfs:range <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> ;
+    owl:inverseOf <http://webprotege.stanford.edu/RVyYwapz7sjej4aifkd7yyX> .
+
+<http://webprotege.stanford.edu/RVyYwapz7sjej4aifkd7yyX>
+    a owl:ObjectProperty ;
+    rdfs:label "has historical event"@en ;
+    rdfs:label "Має історичну подію"@uk ;
+    skos:altLabel "ExampleOfDiscovery" ;
+    rdfs:domain <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> ;
+    rdfs:range :HistoricalEvent .
+
+:eventSubject
+    a owl:ObjectProperty ;
+    rdfs:label "event subject"@en ;
+    rdfs:label "Предмет події"@uk ;
+    rdfs:domain :HistoricalEvent .
+
+:publicationSubject
+    a owl:ObjectProperty ;
+    rdfs:label "publication subject"@en ;
+    rdfs:label "Тема публікації"@uk ;
+    rdfs:domain :MedicalPublication .
+
+:authored
+    a owl:ObjectProperty ;
+    rdfs:label "authored"@en ;
+    rdfs:label "Автор публікації"@uk ;
+    rdfs:domain :Person ;
+    rdfs:range :MedicalPublication ;
+    owl:inverseOf :hasAuthor .
+
+:hasAuthor
+    a owl:ObjectProperty ;
+    rdfs:label "has author"@en ;
+    rdfs:label "Має автора"@uk ;
+    rdfs:domain :MedicalPublication ;
+    rdfs:range :Person .
+
+:associatedWithPublication
+    a owl:ObjectProperty ;
+    rdfs:label "associated with publication"@en ;
+    rdfs:label "Пов’язаний із публікацією"@uk ;
+    rdfs:comment "Association does not imply authorship."@en ;
+    rdfs:domain :Person ;
+    rdfs:range :MedicalPublication .
+
+:publishedWork
+    a owl:ObjectProperty ;
+    rdfs:label "published work"@en ;
+    rdfs:label "Опублікований твір"@uk ;
+    rdfs:domain :PublicationEvent ;
+    rdfs:range :MedicalPublication .
+
+:laterDevelopmentOf
+    a owl:ObjectProperty ;
+    rdfs:label "later development of"@en ;
+    rdfs:label "Подальший розвиток"@uk ;
+    rdfs:domain :HistoricalEvent ;
+    rdfs:range :HistoricalEvent .
+
+:involvedInstitution
+    a owl:ObjectProperty ;
+    rdfs:label "involved institution"@en ;
+    rdfs:label "Задіяна установа"@uk ;
+    rdfs:domain :HistoricalEvent ;
+    rdfs:range :MedicalInstitution .
+
+:associatedInstitution
+    a owl:ObjectProperty ;
+    rdfs:label "associated institution"@en ;
+    rdfs:label "Пов’язана установа"@uk ;
+    rdfs:domain :Person ;
+    rdfs:range :MedicalInstitution .
+
+<http://webprotege.stanford.edu/RRN6QADgfS6rHFxQmcQ1BGd>
+    a owl:ObjectProperty ;
+    rdfs:label "legacy isA"@en ;
+    skos:altLabel "isA" ;
+    rdfs:comment "Deprecated ambiguous predicate. Use rdf:type, rdfs:subClassOf, subSpecialtyOf, or a specific domain relation."@en ;
+    owl:deprecated true .
+
+<http://webprotege.stanford.edu/RcN54lBIbM2Qi0WKr4NsPdQ>
+    a owl:DatatypeProperty ;
+    rdfs:label "event year"@en ;
+    skos:altLabel "year" ;
+    rdfs:comment "Year of an event; negative years denote BCE. No date-based automatic classification."@en ;
+    rdfs:domain :HistoricalEvent ;
+    rdfs:range xsd:integer .
+
+:startYear
+    a owl:DatatypeProperty ;
+    rdfs:label "period start year"@en ;
+    rdfs:comment "Inclusive year, editorial interval."@en ;
+    rdfs:domain :HistoricalPeriod ;
+    rdfs:range xsd:integer .
+
+:endYear
+    a owl:DatatypeProperty ;
+    rdfs:label "period end year"@en ;
+    rdfs:comment "Inclusive year, editorial interval."@en ;
+    rdfs:domain :HistoricalPeriod ;
+    rdfs:range xsd:integer .
+
+<http://webprotege.stanford.edu/R2tYxeiW1ITOLyKVFAxLaqx>
+    a owl:DatatypeProperty ;
+    rdfs:label "legacy country of origin"@en ;
+    skos:altLabel "CountryOfOrigin" ;
+    rdfs:comment "Deprecated, ambiguous provenance of an event."@en ;
+    rdfs:domain :HistoricalEvent ;
+    rdfs:range xsd:string ;
+    owl:deprecated true .
+
+:publicationYear
+    a owl:DatatypeProperty ;
+    rdfs:label "publication year"@en ;
+    rdfs:domain :MedicalPublication ;
+    rdfs:range xsd:integer .
+
+[]
+    a owl:AllDisjointClasses ;
+    owl:members ( :Person :HistoricalEvent :HistoricalPeriod <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> :MedicalPublication :MedicalConcept :MedicalInstitution ) .
+
+<http://webprotege.stanford.edu/ROqg2Jl0JTaaqGgT5TOhpfn>
+    a owl:NamedIndividual ;
+    a :HistoricalTopic ;
+    rdfs:label "History of medicine"@en ;
+    rdfs:label "Історія медицини"@uk ;
+    skos:altLabel "History_of_Medicine" .
+
+<http://webprotege.stanford.edu/RDaSTQBFAMIXbhJAaztcjNF>
+    a owl:NamedIndividual ;
+    a :HistoricalPeriod ;
+    rdfs:label "Ancient and pre-modern medicine"@en ;
+    rdfs:label "Антична та домодерна медицина"@uk ;
+    skos:altLabel "Ancient_Pre_Modern" ;
+    rdfs:comment "Editorial period used for this knowledge base; its boundaries need not match all historical periodizations."@en ;
+    skos:broader <http://webprotege.stanford.edu/ROqg2Jl0JTaaqGgT5TOhpfn> .
+
+<http://webprotege.stanford.edu/RLFBqq5D0Vk68WVFzrLmGGe>
+    a owl:NamedIndividual ;
+    a :HistoricalPeriod ;
+    rdfs:label "Modern era of medicine"@en ;
+    rdfs:label "Модерна епоха медицини"@uk ;
+    skos:altLabel "Modern_Era" ;
+    rdfs:comment "Editorial period used for this knowledge base; its boundaries need not match all historical periodizations."@en ;
+    skos:broader <http://webprotege.stanford.edu/ROqg2Jl0JTaaqGgT5TOhpfn> .
+
+<http://webprotege.stanford.edu/R4qOaNl1pfPfqDnhAOiuq1p>
+    a owl:NamedIndividual ;
+    a :HistoricalPeriod ;
+    rdfs:label "Renaissance medicine"@en ;
+    rdfs:label "Медицина Відродження"@uk ;
+    skos:altLabel "Renaissance_Medicine" ;
+    rdfs:comment "Editorial period used for this knowledge base; its boundaries need not match all historical periodizations."@en ;
+    :startYear 1400 ;
+    :endYear 1699 ;
+    :subPeriodOf <http://webprotege.stanford.edu/RLFBqq5D0Vk68WVFzrLmGGe> ;
+    <http://webprotege.stanford.edu/RidYWqWAjOhApsf7nKTDmW9> :PublicationOfFabrica ;
+    <http://webprotege.stanford.edu/RagNRAfzFoRZhaWyd53LnMZ> <http://webprotege.stanford.edu/RB5UMI4TZD1jia4bODU26pU> .
+
+<http://webprotege.stanford.edu/RoCpelg33TXlDPT4Z1kLNUu>
+    a owl:NamedIndividual ;
+    a :HistoricalPeriod ;
+    rdfs:label "Enlightenment medicine"@en ;
+    rdfs:label "Медицина Просвітництва"@uk ;
+    skos:altLabel "Enlightenment_Medicine" ;
+    rdfs:comment "Editorial period used for this knowledge base; its boundaries need not match all historical periodizations."@en ;
+    :startYear 1700 ;
+    :endYear 1799 ;
+    :subPeriodOf <http://webprotege.stanford.edu/RLFBqq5D0Vk68WVFzrLmGGe> ;
+    <http://webprotege.stanford.edu/RidYWqWAjOhApsf7nKTDmW9> :JennerVaccination1796 ;
+    <http://webprotege.stanford.edu/RagNRAfzFoRZhaWyd53LnMZ> <http://webprotege.stanford.edu/RVopWDsmnO8vtcUUvWgJO9Y> ;
+    <http://webprotege.stanford.edu/RidYWqWAjOhApsf7nKTDmW9> :JestyCowpox1774 ;
+    <http://webprotege.stanford.edu/RagNRAfzFoRZhaWyd53LnMZ> :BenjaminJesty ;
+    <http://webprotege.stanford.edu/RidYWqWAjOhApsf7nKTDmW9> :MontaguVariolation1721 ;
+    <http://webprotege.stanford.edu/RagNRAfzFoRZhaWyd53LnMZ> :MaryWortleyMontagu .
+
+<http://webprotege.stanford.edu/R266tElyppXfzNgZ19sI94Y>
+    a owl:NamedIndividual ;
+    a :HistoricalPeriod ;
+    rdfs:label "Nineteenth-century medicine"@en ;
+    rdfs:label "Медицина XIX століття"@uk ;
+    skos:altLabel "Nineteenth_Century_Medicine" ;
+    rdfs:comment "Editorial period used for this knowledge base; its boundaries need not match all historical periodizations."@en ;
+    :startYear 1800 ;
+    :endYear 1899 ;
+    :subPeriodOf <http://webprotege.stanford.edu/RLFBqq5D0Vk68WVFzrLmGGe> ;
+    <http://webprotege.stanford.edu/RidYWqWAjOhApsf7nKTDmW9> :DiscoveryOfXRays ;
+    <http://webprotege.stanford.edu/RagNRAfzFoRZhaWyd53LnMZ> <http://webprotege.stanford.edu/Rdzxi9MyDGsdehMuk6uk2fj> ;
+    <http://webprotege.stanford.edu/RidYWqWAjOhApsf7nKTDmW9> :RabiesVaccination1885 ;
+    <http://webprotege.stanford.edu/RagNRAfzFoRZhaWyd53LnMZ> <http://webprotege.stanford.edu/RaPOS6Heaih3BBpYgzUqxwd> ;
+    <http://webprotege.stanford.edu/RagNRAfzFoRZhaWyd53LnMZ> :JacquesJosephGrancher ;
+    <http://webprotege.stanford.edu/RidYWqWAjOhApsf7nKTDmW9> :InstitutPasteurInauguration .
+
+<http://webprotege.stanford.edu/RArrl5SlMDiNaKMWVbyngnb>
+    a owl:NamedIndividual ;
+    a :HistoricalPeriod ;
+    rdfs:label "Twentieth-century medicine"@en ;
+    rdfs:label "Медицина XX століття"@uk ;
+    skos:altLabel "Twentieth_Century_Medicine" ;
+    rdfs:comment "Editorial period used for this knowledge base; its boundaries need not match all historical periodizations."@en ;
+    :startYear 1900 ;
+    :endYear 1999 ;
+    :subPeriodOf <http://webprotege.stanford.edu/RLFBqq5D0Vk68WVFzrLmGGe> ;
+    <http://webprotege.stanford.edu/RidYWqWAjOhApsf7nKTDmW9> :DiscoveryOfPenicillin ;
+    <http://webprotege.stanford.edu/RagNRAfzFoRZhaWyd53LnMZ> <http://webprotege.stanford.edu/Rm1BdOKF3DzuOMQMiNjaVwo> ;
+    <http://webprotege.stanford.edu/RidYWqWAjOhApsf7nKTDmW9> :DevelopmentOfPenicillin ;
+    <http://webprotege.stanford.edu/RagNRAfzFoRZhaWyd53LnMZ> :HowardFlorey ;
+    <http://webprotege.stanford.edu/RagNRAfzFoRZhaWyd53LnMZ> :ErnstChain .
+
+<http://webprotege.stanford.edu/RnrSyvosUrba2vTWbOPiYEb>
+    a owl:NamedIndividual ;
+    a :HistoricalPeriod ;
+    rdfs:label "Contemporary medicine"@en ;
+    rdfs:label "Сучасна медицина"@uk ;
+    skos:altLabel "Contemporary_Medicine" ;
+    rdfs:comment "Editorial period used for this knowledge base; its boundaries need not match all historical periodizations."@en ;
+    :startYear 2000 ;
+    :subPeriodOf <http://webprotege.stanford.edu/RLFBqq5D0Vk68WVFzrLmGGe> .
+
+<http://webprotege.stanford.edu/Rb6eFTjVU4wOqVrOmv9a5LK>
+    a owl:NamedIndividual ;
+    a :MedicalTradition ;
+    rdfs:label "Ancient Greek medicine"@en ;
+    rdfs:label "Давньогрецька медицина"@uk ;
+    skos:altLabel "Greek_Medicine" ;
+    rdfs:comment "Historical medical tradition, not an exclusive year-based class."@en ;
+    skos:broader <http://webprotege.stanford.edu/RDaSTQBFAMIXbhJAaztcjNF> ;
+    dct:source <https://www.nlm.nih.gov/hmd/topics/greek-medicine/index.html> .
+
+<http://webprotege.stanford.edu/R29YJdLxGXMATNLpZZ1KFvH>
+    a owl:NamedIndividual ;
+    a :MedicalTradition ;
+    rdfs:label "Ancient Roman medicine"@en ;
+    rdfs:label "Давньоримська медицина"@uk ;
+    skos:altLabel "Roman_Medicine" ;
+    rdfs:comment "Historical medical tradition, not an exclusive year-based class."@en ;
+    skos:broader <http://webprotege.stanford.edu/RDaSTQBFAMIXbhJAaztcjNF> .
+
+<http://webprotege.stanford.edu/RMNwEN4fB9kg8G1bDZk3Dp3>
+    a owl:NamedIndividual ;
+    a :MedicalTradition ;
+    rdfs:label "Ancient Egyptian medicine"@en ;
+    rdfs:label "Давньоєгипетська медицина"@uk ;
+    skos:altLabel "Egyptian_Medicine" ;
+    rdfs:comment "Historical medical tradition, not an exclusive year-based class."@en ;
+    skos:broader <http://webprotege.stanford.edu/RDaSTQBFAMIXbhJAaztcjNF> .
+
+<http://webprotege.stanford.edu/Ruc4t6v9WCNMYebtTjmcLww>
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> ;
+    rdfs:label "Internal medicine"@en ;
+    rdfs:label "Внутрішня медицина"@uk ;
+    skos:altLabel "Internal_Medicine" .
+
+<http://webprotege.stanford.edu/RbL6DVAJq5m3eVuJVyQM7d5>
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> ;
+    rdfs:label "Surgical medicine"@en ;
+    rdfs:label "Хірургічна медицина"@uk ;
+    skos:altLabel "Surgical_Medicine" .
+
+<http://webprotege.stanford.edu/RNz4vNQl8WlYDHHRg4AARdW>
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> ;
+    rdfs:label "Preventive medicine"@en ;
+    rdfs:label "Профілактична медицина"@uk ;
+    skos:altLabel "Preventive_Medicine" ;
+    <http://webprotege.stanford.edu/RVyYwapz7sjej4aifkd7yyX> :JennerVaccination1796 ;
+    <http://webprotege.stanford.edu/RLw8Zjwbfew2QhqxEnylffM> <http://webprotege.stanford.edu/RVopWDsmnO8vtcUUvWgJO9Y> ;
+    <http://webprotege.stanford.edu/RVyYwapz7sjej4aifkd7yyX> :JestyCowpox1774 ;
+    <http://webprotege.stanford.edu/RLw8Zjwbfew2QhqxEnylffM> :BenjaminJesty ;
+    <http://webprotege.stanford.edu/RVyYwapz7sjej4aifkd7yyX> :MontaguVariolation1721 ;
+    <http://webprotege.stanford.edu/RLw8Zjwbfew2QhqxEnylffM> :MaryWortleyMontagu ;
+    <http://webprotege.stanford.edu/RVyYwapz7sjej4aifkd7yyX> :RabiesVaccination1885 ;
+    <http://webprotege.stanford.edu/RLw8Zjwbfew2QhqxEnylffM> <http://webprotege.stanford.edu/RaPOS6Heaih3BBpYgzUqxwd> ;
+    <http://webprotege.stanford.edu/RLw8Zjwbfew2QhqxEnylffM> :JacquesJosephGrancher .
+
+<http://webprotege.stanford.edu/ReeCfiGmSmTTPHuaTkeIn4f>
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> ;
+    rdfs:label "Diagnostic medicine"@en ;
+    rdfs:label "Діагностична медицина"@uk ;
+    skos:altLabel "Diagnostic_Medicine" .
+
+<http://webprotege.stanford.edu/R1PHoHdgy50mRnrA94oF43f>
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> ;
+    rdfs:label "Cardiology"@en ;
+    rdfs:label "Кардіологія"@uk ;
+    :subSpecialtyOf <http://webprotege.stanford.edu/Ruc4t6v9WCNMYebtTjmcLww> .
+
+<http://webprotege.stanford.edu/RROcoeuPAACMehwyzKLQsr7>
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> ;
+    rdfs:label "Gastroenterology"@en ;
+    rdfs:label "Гастроентерологія"@uk ;
+    :subSpecialtyOf <http://webprotege.stanford.edu/Ruc4t6v9WCNMYebtTjmcLww> .
+
+<http://webprotege.stanford.edu/RPInmaQb3DqdEiHGFjBdkUQ>
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> ;
+    rdfs:label "General surgery"@en ;
+    rdfs:label "Загальна хірургія"@uk ;
+    skos:altLabel "General_Surgery" ;
+    :subSpecialtyOf <http://webprotege.stanford.edu/RbL6DVAJq5m3eVuJVyQM7d5> .
+
+<http://webprotege.stanford.edu/RR2TUN9qFca6TcVNCvYdO6Q>
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> ;
+    rdfs:label "Orthopedic surgery"@en ;
+    rdfs:label "Ортопедична хірургія"@uk ;
+    skos:altLabel "Orthopedic_Surgery" ;
+    :subSpecialtyOf <http://webprotege.stanford.edu/RbL6DVAJq5m3eVuJVyQM7d5> .
+
+<http://webprotege.stanford.edu/R9sXTrV1WOI5JOd3P0Sbywf>
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> ;
+    rdfs:label "Neurosurgery"@en ;
+    rdfs:label "Нейрохірургія"@uk ;
+    :subSpecialtyOf <http://webprotege.stanford.edu/RbL6DVAJq5m3eVuJVyQM7d5> .
+
+<http://webprotege.stanford.edu/RX40RGKMhK6x3UHdh0j2hAU>
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> ;
+    rdfs:label "Laboratory medicine"@en ;
+    rdfs:label "Лабораторна медицина"@uk ;
+    skos:altLabel "Laboratory_Medicine" ;
+    :subSpecialtyOf <http://webprotege.stanford.edu/ReeCfiGmSmTTPHuaTkeIn4f> ;
+    <http://webprotege.stanford.edu/RVyYwapz7sjej4aifkd7yyX> :DiscoveryOfPenicillin ;
+    <http://webprotege.stanford.edu/RLw8Zjwbfew2QhqxEnylffM> <http://webprotege.stanford.edu/Rm1BdOKF3DzuOMQMiNjaVwo> ;
+    <http://webprotege.stanford.edu/RVyYwapz7sjej4aifkd7yyX> :DevelopmentOfPenicillin ;
+    <http://webprotege.stanford.edu/RLw8Zjwbfew2QhqxEnylffM> :HowardFlorey ;
+    <http://webprotege.stanford.edu/RLw8Zjwbfew2QhqxEnylffM> :ErnstChain .
+
+<http://webprotege.stanford.edu/Rt1tEa1iE2BxtBdrIAoABXH>
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> ;
+    rdfs:label "Radiology"@en ;
+    rdfs:label "Радіологія"@uk ;
+    :subSpecialtyOf <http://webprotege.stanford.edu/ReeCfiGmSmTTPHuaTkeIn4f> ;
+    <http://webprotege.stanford.edu/RVyYwapz7sjej4aifkd7yyX> :DiscoveryOfXRays ;
+    <http://webprotege.stanford.edu/RLw8Zjwbfew2QhqxEnylffM> <http://webprotege.stanford.edu/Rdzxi9MyDGsdehMuk6uk2fj> .
+
+<http://webprotege.stanford.edu/RMXjxaIPPkOovgahqHJ4HBj>
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> ;
+    rdfs:label "Pathology"@en ;
+    rdfs:label "Патологія"@uk ;
+    :subSpecialtyOf <http://webprotege.stanford.edu/ReeCfiGmSmTTPHuaTkeIn4f> .
+
+:Anatomy
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> ;
+    rdfs:label "Anatomy"@en ;
+    rdfs:label "Анатомія"@uk ;
+    <http://webprotege.stanford.edu/RVyYwapz7sjej4aifkd7yyX> :PublicationOfFabrica ;
+    <http://webprotege.stanford.edu/RLw8Zjwbfew2QhqxEnylffM> <http://webprotege.stanford.edu/RB5UMI4TZD1jia4bODU26pU> .
+
+:Immunology
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> ;
+    rdfs:label "Immunology"@en ;
+    rdfs:label "Імунологія"@uk ;
+    <http://webprotege.stanford.edu/RVyYwapz7sjej4aifkd7yyX> :RabiesVaccination1885 ;
+    <http://webprotege.stanford.edu/RLw8Zjwbfew2QhqxEnylffM> <http://webprotege.stanford.edu/RaPOS6Heaih3BBpYgzUqxwd> ;
+    <http://webprotege.stanford.edu/RLw8Zjwbfew2QhqxEnylffM> :JacquesJosephGrancher .
+
+:Microbiology
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> ;
+    rdfs:label "Microbiology"@en ;
+    rdfs:label "Мікробіологія"@uk ;
+    <http://webprotege.stanford.edu/RVyYwapz7sjej4aifkd7yyX> :DiscoveryOfPenicillin ;
+    <http://webprotege.stanford.edu/RLw8Zjwbfew2QhqxEnylffM> <http://webprotege.stanford.edu/Rm1BdOKF3DzuOMQMiNjaVwo> .
+
+:InfectiousDiseaseResearch
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/R8EzMzNHRoOio07hOxGnqvR> ;
+    rdfs:label "Infectious disease research"@en ;
+    rdfs:label "Дослідження інфекційних хвороб"@uk .
+
+<http://webprotege.stanford.edu/Rm1BdOKF3DzuOMQMiNjaVwo>
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/RRppdDjvUHQUbxuaAq8ZPwu> ;
+    rdfs:label "Alexander Fleming"@en ;
+    rdfs:label "Александр Флемінг"@uk ;
+    skos:altLabel "Alexander_Fleming" ;
+    skos:altLabel "Fleming" ;
+    skos:altLabel "Sir Alexander Fleming" ;
+    dct:source <https://www.nobelprize.org/uploads/2018/06/fleming-lecture.pdf> ;
+    <http://webprotege.stanford.edu/RdWj3A3b8g2fiRx4mi0O3a7> :DiscoveryOfPenicillin ;
+    <http://webprotege.stanford.edu/R1C4SZ2Yn1QuR4sbVJVnQjx> <http://webprotege.stanford.edu/RArrl5SlMDiNaKMWVbyngnb> ;
+    <http://webprotege.stanford.edu/RQS5vb1rRcScrwXNGGShKSO> <http://webprotege.stanford.edu/RX40RGKMhK6x3UHdh0j2hAU> ;
+    <http://webprotege.stanford.edu/RQS5vb1rRcScrwXNGGShKSO> :Microbiology .
+
+<http://webprotege.stanford.edu/Rdzxi9MyDGsdehMuk6uk2fj>
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/RRppdDjvUHQUbxuaAq8ZPwu> ;
+    rdfs:label "Wilhelm Conrad Röntgen"@en ;
+    rdfs:label "Вільгельм Конрад Рентген"@uk ;
+    skos:altLabel "Wilhelm_Rontgen" ;
+    skos:altLabel "Wilhelm Rontgen" ;
+    skos:altLabel "Wilhelm Roentgen" ;
+    skos:altLabel "Röntgen" ;
+    dct:source <https://educationalgames-staging.nobelprize.org/educational/physics/x-rays/history.php> ;
+    <http://webprotege.stanford.edu/RdWj3A3b8g2fiRx4mi0O3a7> :DiscoveryOfXRays ;
+    <http://webprotege.stanford.edu/R1C4SZ2Yn1QuR4sbVJVnQjx> <http://webprotege.stanford.edu/R266tElyppXfzNgZ19sI94Y> ;
+    <http://webprotege.stanford.edu/RQS5vb1rRcScrwXNGGShKSO> <http://webprotege.stanford.edu/Rt1tEa1iE2BxtBdrIAoABXH> .
+
+<http://webprotege.stanford.edu/RB5UMI4TZD1jia4bODU26pU>
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/RRppdDjvUHQUbxuaAq8ZPwu> ;
+    rdfs:label "Andreas Vesalius"@en ;
+    rdfs:label "Андреас Везалій"@uk ;
+    skos:altLabel "Andreas_Vesalius" ;
+    skos:altLabel "Vesalius" ;
+    dct:source <https://www.nlm.nih.gov/exhibition/historicalanatomies/vesalius_biblio.html> ;
+    :authored :DeHumaniCorporisFabrica ;
+    <http://webprotege.stanford.edu/RdWj3A3b8g2fiRx4mi0O3a7> :PublicationOfFabrica ;
+    <http://webprotege.stanford.edu/R1C4SZ2Yn1QuR4sbVJVnQjx> <http://webprotege.stanford.edu/R4qOaNl1pfPfqDnhAOiuq1p> ;
+    <http://webprotege.stanford.edu/RQS5vb1rRcScrwXNGGShKSO> :Anatomy .
+
+<http://webprotege.stanford.edu/RVopWDsmnO8vtcUUvWgJO9Y>
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/RRppdDjvUHQUbxuaAq8ZPwu> ;
+    rdfs:label "Edward Jenner"@en ;
+    rdfs:label "Едвард Дженнер"@uk ;
+    skos:altLabel "Edward_Jenner" ;
+    skos:altLabel "Jenner" ;
+    dct:source <https://www.who.int/news-room/spotlight/history-of-vaccination/a-brief-history-of-vaccination> ;
+    <http://webprotege.stanford.edu/RdWj3A3b8g2fiRx4mi0O3a7> :JennerVaccination1796 ;
+    <http://webprotege.stanford.edu/R1C4SZ2Yn1QuR4sbVJVnQjx> <http://webprotege.stanford.edu/RoCpelg33TXlDPT4Z1kLNUu> ;
+    <http://webprotege.stanford.edu/RQS5vb1rRcScrwXNGGShKSO> <http://webprotege.stanford.edu/RNz4vNQl8WlYDHHRg4AARdW> .
+
+<http://webprotege.stanford.edu/RrbplD8pbGVwCmpsmLUDieI>
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/RRppdDjvUHQUbxuaAq8ZPwu> ;
+    rdfs:label "Hippocrates"@en ;
+    rdfs:label "Гіппократ"@uk ;
+    skos:altLabel "Hippocrates of Kos" ;
+    dct:source <https://academic.oup.com/edited-volume/61673/chapter-abstract/550532108> ;
+    :associatedWithPublication <http://webprotege.stanford.edu/R7E7cLYC8aWIb64KAEMsJfc> ;
+    :associatedTradition <http://webprotege.stanford.edu/Rb6eFTjVU4wOqVrOmv9a5LK> ;
+    dct:source <https://www.nlm.nih.gov/hmd/topics/greek-medicine/index.html> .
+
+<http://webprotege.stanford.edu/RaPOS6Heaih3BBpYgzUqxwd>
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/RRppdDjvUHQUbxuaAq8ZPwu> ;
+    rdfs:label "Louis Pasteur"@en ;
+    rdfs:label "Луї Пастер"@uk ;
+    skos:altLabel "Louis_Pasteur" ;
+    skos:altLabel "Pasteur" ;
+    dct:source <https://www.pasteur.fr/en/whats-new/latest-news/news/history-first-rabies-vaccination-1885> ;
+    :associatedInstitution :InstitutPasteur ;
+    <http://webprotege.stanford.edu/RdWj3A3b8g2fiRx4mi0O3a7> :RabiesVaccination1885 ;
+    <http://webprotege.stanford.edu/R1C4SZ2Yn1QuR4sbVJVnQjx> <http://webprotege.stanford.edu/R266tElyppXfzNgZ19sI94Y> ;
+    <http://webprotege.stanford.edu/RQS5vb1rRcScrwXNGGShKSO> <http://webprotege.stanford.edu/RNz4vNQl8WlYDHHRg4AARdW> ;
+    <http://webprotege.stanford.edu/RQS5vb1rRcScrwXNGGShKSO> :Immunology .
+
+:HowardFlorey
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/RRppdDjvUHQUbxuaAq8ZPwu> ;
+    rdfs:label "Howard Florey"@en ;
+    rdfs:label "Говард Флорі"@uk ;
+    skos:altLabel "Sir Howard Florey" ;
+    dct:source <https://www.nobelprize.org/uploads/2018/06/fleming-lecture.pdf> ;
+    <http://webprotege.stanford.edu/RdWj3A3b8g2fiRx4mi0O3a7> :DevelopmentOfPenicillin ;
+    <http://webprotege.stanford.edu/R1C4SZ2Yn1QuR4sbVJVnQjx> <http://webprotege.stanford.edu/RArrl5SlMDiNaKMWVbyngnb> ;
+    <http://webprotege.stanford.edu/RQS5vb1rRcScrwXNGGShKSO> <http://webprotege.stanford.edu/RX40RGKMhK6x3UHdh0j2hAU> .
+
+:ErnstChain
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/RRppdDjvUHQUbxuaAq8ZPwu> ;
+    rdfs:label "Ernst Boris Chain"@en ;
+    rdfs:label "Ернст Борис Чейн"@uk ;
+    skos:altLabel "Ernst Chain" ;
+    dct:source <https://www.nobelprize.org/uploads/2018/06/fleming-lecture.pdf> ;
+    <http://webprotege.stanford.edu/RdWj3A3b8g2fiRx4mi0O3a7> :DevelopmentOfPenicillin ;
+    <http://webprotege.stanford.edu/R1C4SZ2Yn1QuR4sbVJVnQjx> <http://webprotege.stanford.edu/RArrl5SlMDiNaKMWVbyngnb> ;
+    <http://webprotege.stanford.edu/RQS5vb1rRcScrwXNGGShKSO> <http://webprotege.stanford.edu/RX40RGKMhK6x3UHdh0j2hAU> .
+
+:JacquesJosephGrancher
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/RRppdDjvUHQUbxuaAq8ZPwu> ;
+    rdfs:label "Jacques Joseph Grancher"@en ;
+    rdfs:label "Жак Жозеф Гранше"@uk ;
+    dct:source <https://www.pasteur.fr/en/whats-new/latest-news/news/history-first-rabies-vaccination-1885> ;
+    :associatedInstitution :InstitutPasteur ;
+    <http://webprotege.stanford.edu/RdWj3A3b8g2fiRx4mi0O3a7> :RabiesVaccination1885 ;
+    <http://webprotege.stanford.edu/R1C4SZ2Yn1QuR4sbVJVnQjx> <http://webprotege.stanford.edu/R266tElyppXfzNgZ19sI94Y> ;
+    <http://webprotege.stanford.edu/RQS5vb1rRcScrwXNGGShKSO> <http://webprotege.stanford.edu/RNz4vNQl8WlYDHHRg4AARdW> ;
+    <http://webprotege.stanford.edu/RQS5vb1rRcScrwXNGGShKSO> :Immunology .
+
+:BenjaminJesty
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/RRppdDjvUHQUbxuaAq8ZPwu> ;
+    rdfs:label "Benjamin Jesty"@en ;
+    rdfs:label "Бенджамін Джесті"@uk ;
+    dct:source <https://www.who.int/news-room/spotlight/history-of-vaccination/a-brief-history-of-vaccination> ;
+    <http://webprotege.stanford.edu/RdWj3A3b8g2fiRx4mi0O3a7> :JestyCowpox1774 ;
+    <http://webprotege.stanford.edu/R1C4SZ2Yn1QuR4sbVJVnQjx> <http://webprotege.stanford.edu/RoCpelg33TXlDPT4Z1kLNUu> ;
+    <http://webprotege.stanford.edu/RQS5vb1rRcScrwXNGGShKSO> <http://webprotege.stanford.edu/RNz4vNQl8WlYDHHRg4AARdW> .
+
+:MaryWortleyMontagu
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/RRppdDjvUHQUbxuaAq8ZPwu> ;
+    rdfs:label "Mary Wortley Montagu"@en ;
+    rdfs:label "Мері Вортлі Монтегю"@uk ;
+    skos:altLabel "Lady Mary Wortley Montagu" ;
+    dct:source <https://www.who.int/news-room/spotlight/history-of-vaccination/a-brief-history-of-vaccination> ;
+    <http://webprotege.stanford.edu/RdWj3A3b8g2fiRx4mi0O3a7> :MontaguVariolation1721 ;
+    <http://webprotege.stanford.edu/R1C4SZ2Yn1QuR4sbVJVnQjx> <http://webprotege.stanford.edu/RoCpelg33TXlDPT4Z1kLNUu> ;
+    <http://webprotege.stanford.edu/RQS5vb1rRcScrwXNGGShKSO> <http://webprotege.stanford.edu/RNz4vNQl8WlYDHHRg4AARdW> .
+
+<http://webprotege.stanford.edu/RO5mtBHrvVlx9R89cv9pas7>
+    a owl:NamedIndividual ;
+    a :MedicalProduct ;
+    rdfs:label "Penicillin"@en ;
+    rdfs:label "Пеніцилін"@uk ;
+    skos:altLabel "penicillin antibiotic" ;
+    dct:source <https://www.nobelprize.org/uploads/2018/06/fleming-lecture.pdf> .
+
+<http://webprotege.stanford.edu/RmgulkYYFBHiqwrLs2IAudz>
+    a owl:NamedIndividual ;
+    a :MedicalConcept ;
+    rdfs:label "X-rays"@en ;
+    rdfs:label "Рентгенівські промені"@uk ;
+    skos:altLabel "X_Rays" ;
+    skos:altLabel "X rays" ;
+    skos:altLabel "X radiation" ;
+    dct:source <https://educationalgames-staging.nobelprize.org/educational/physics/x-rays/history.php> .
+
+<http://webprotege.stanford.edu/Rzym3LdFLmzamWqi0acmgdu>
+    a owl:NamedIndividual ;
+    a :MedicalProduct ;
+    rdfs:label "Smallpox vaccine"@en ;
+    rdfs:label "Вакцина проти віспи"@uk ;
+    skos:altLabel "Smallpox_Vaccine" ;
+    skos:altLabel "smallpox vaccination" ;
+    dct:source <https://www.who.int/news-room/spotlight/history-of-vaccination/a-brief-history-of-vaccination> .
+
+<http://webprotege.stanford.edu/ReVqcVWTV5Bb0UdlNwVgJba>
+    a owl:NamedIndividual ;
+    a :MedicalConcept ;
+    rdfs:label "Human anatomy"@en ;
+    rdfs:label "Анатомія людини"@uk ;
+    skos:altLabel "Human_Anatomy" ;
+    dct:source <https://www.nlm.nih.gov/exhibition/historicalanatomies/vesalius_biblio.html> .
+
+:RabiesVaccine
+    a owl:NamedIndividual ;
+    a :MedicalProduct ;
+    rdfs:label "Rabies vaccine"@en ;
+    rdfs:label "Вакцина проти сказу"@uk ;
+    dct:source <https://www.pasteur.fr/en/whats-new/latest-news/news/history-first-rabies-vaccination-1885> .
+
+:Variolation
+    a owl:NamedIndividual ;
+    a :MedicalConcept ;
+    rdfs:label "Variolation"@en ;
+    rdfs:label "Варіоляція"@uk ;
+    skos:altLabel "smallpox inoculation" ;
+    dct:source <https://www.who.int/news-room/spotlight/history-of-vaccination/a-brief-history-of-vaccination> .
+
+:CowpoxVaccination
+    a owl:NamedIndividual ;
+    a :MedicalConcept ;
+    rdfs:label "Cowpox vaccination"@en ;
+    rdfs:label "Вакцинація коров’ячою віспою"@uk ;
+    dct:source <https://www.who.int/news-room/spotlight/history-of-vaccination/a-brief-history-of-vaccination> .
+
+<http://webprotege.stanford.edu/R7E7cLYC8aWIb64KAEMsJfc>
+    a owl:NamedIndividual ;
+    a :MedicalPublication ;
+    rdfs:label "Hippocratic Corpus"@en ;
+    rdfs:label "Гіппократів корпус"@uk ;
+    skos:altLabel "Hippocratic_Corpus" ;
+    skos:altLabel "Hippocratic writings" ;
+    rdfs:comment "Collection of medical writings from different authors and periods; traditionally associated with Hippocrates. No sole authorship or exact publication date asserted."@en ;
+    dct:source <https://academic.oup.com/edited-volume/61673/chapter-abstract/550532108> ;
+    :publicationTradition <http://webprotege.stanford.edu/Rb6eFTjVU4wOqVrOmv9a5LK> .
+
+:DeHumaniCorporisFabrica
+    a owl:NamedIndividual ;
+    a :MedicalPublication ;
+    rdfs:label "De humani corporis fabrica"@en ;
+    rdfs:label "Про будову людського тіла"@uk ;
+    skos:altLabel "Fabrica" ;
+    skos:altLabel "De humani corporis fabrica libri septem" ;
+    :publicationYear 1543 ;
+    dct:source <https://www.nlm.nih.gov/exhibition/historicalanatomies/vesalius_biblio.html> ;
+    :hasAuthor <http://webprotege.stanford.edu/RB5UMI4TZD1jia4bODU26pU> ;
+    :publicationSubject <http://webprotege.stanford.edu/ReVqcVWTV5Bb0UdlNwVgJba> .
+
+:InstitutPasteur
+    a owl:NamedIndividual ;
+    a :MedicalInstitution ;
+    rdfs:label "Institut Pasteur"@en ;
+    rdfs:label "Інститут Пастера"@uk ;
+    skos:altLabel "Pasteur Institute" ;
+    dct:source <https://www.pasteur.fr/en/whats-new/latest-news/news/history-first-rabies-vaccination-1885> .
+
+:DiscoveryOfPenicillin
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/RrutuHGXuyCH2hIc8h810Hq> ;
+    rdfs:label "Discovery of penicillin"@en ;
+    rdfs:label "Відкриття пеніциліну"@uk ;
+    dct:source <https://www.nobelprize.org/uploads/2018/06/fleming-lecture.pdf> ;
+    <http://webprotege.stanford.edu/RcN54lBIbM2Qi0WKr4NsPdQ> 1928 ;
+    <http://webprotege.stanford.edu/Rz9ioIbXj0dmPUWpgiDiDvP> <http://webprotege.stanford.edu/RArrl5SlMDiNaKMWVbyngnb> ;
+    :eventSubject <http://webprotege.stanford.edu/RO5mtBHrvVlx9R89cv9pas7> ;
+    :eventField <http://webprotege.stanford.edu/RX40RGKMhK6x3UHdh0j2hAU> ;
+    :eventField :Microbiology ;
+    <http://webprotege.stanford.edu/RFVrpD35X8bYPg5mmGzG5gb> <http://webprotege.stanford.edu/Rm1BdOKF3DzuOMQMiNjaVwo> .
+
+:DevelopmentOfPenicillin
+    a owl:NamedIndividual ;
+    a :MedicalMilestone ;
+    rdfs:label "Development of penicillin"@en ;
+    rdfs:label "Розвиток пеніциліну"@uk ;
+    dct:source <https://www.nobelprize.org/uploads/2018/06/fleming-lecture.pdf> ;
+    <http://webprotege.stanford.edu/Rz9ioIbXj0dmPUWpgiDiDvP> <http://webprotege.stanford.edu/RArrl5SlMDiNaKMWVbyngnb> ;
+    :eventSubject <http://webprotege.stanford.edu/RO5mtBHrvVlx9R89cv9pas7> ;
+    :eventField <http://webprotege.stanford.edu/RX40RGKMhK6x3UHdh0j2hAU> ;
+    <http://webprotege.stanford.edu/RFVrpD35X8bYPg5mmGzG5gb> :HowardFlorey ;
+    <http://webprotege.stanford.edu/RFVrpD35X8bYPg5mmGzG5gb> :ErnstChain ;
+    :laterDevelopmentOf :DiscoveryOfPenicillin .
+
+:DiscoveryOfXRays
+    a owl:NamedIndividual ;
+    a <http://webprotege.stanford.edu/RrutuHGXuyCH2hIc8h810Hq> ;
+    rdfs:label "Discovery of X-rays"@en ;
+    rdfs:label "Відкриття рентгенівських променів"@uk ;
+    dct:source <https://educationalgames-staging.nobelprize.org/educational/physics/x-rays/history.php> ;
+    <http://webprotege.stanford.edu/RcN54lBIbM2Qi0WKr4NsPdQ> 1895 ;
+    <http://webprotege.stanford.edu/Rz9ioIbXj0dmPUWpgiDiDvP> <http://webprotege.stanford.edu/R266tElyppXfzNgZ19sI94Y> ;
+    :eventSubject <http://webprotege.stanford.edu/RmgulkYYFBHiqwrLs2IAudz> ;
+    :eventField <http://webprotege.stanford.edu/Rt1tEa1iE2BxtBdrIAoABXH> ;
+    <http://webprotege.stanford.edu/RFVrpD35X8bYPg5mmGzG5gb> <http://webprotege.stanford.edu/Rdzxi9MyDGsdehMuk6uk2fj> .
+
+:PublicationOfFabrica
+    a owl:NamedIndividual ;
+    a :PublicationEvent ;
+    rdfs:label "Publication of De humani corporis fabrica"@en ;
+    rdfs:label "Публікація Про будову людського тіла"@uk ;
+    dct:source <https://www.nlm.nih.gov/exhibition/historicalanatomies/vesalius_biblio.html> ;
+    <http://webprotege.stanford.edu/RcN54lBIbM2Qi0WKr4NsPdQ> 1543 ;
+    <http://webprotege.stanford.edu/Rz9ioIbXj0dmPUWpgiDiDvP> <http://webprotege.stanford.edu/R4qOaNl1pfPfqDnhAOiuq1p> ;
+    :eventSubject <http://webprotege.stanford.edu/ReVqcVWTV5Bb0UdlNwVgJba> ;
+    :eventField :Anatomy ;
+    <http://webprotege.stanford.edu/RFVrpD35X8bYPg5mmGzG5gb> <http://webprotege.stanford.edu/RB5UMI4TZD1jia4bODU26pU> ;
+    :publishedWork :DeHumaniCorporisFabrica .
+
+:JennerVaccination1796
+    a owl:NamedIndividual ;
+    a :MedicalMilestone ;
+    rdfs:label "Jenner smallpox vaccination experiment"@en ;
+    rdfs:label "Дослід Дженнера з вакцинації проти віспи"@uk ;
+    dct:source <https://www.who.int/news-room/spotlight/history-of-vaccination/a-brief-history-of-vaccination> ;
+    <http://webprotege.stanford.edu/RcN54lBIbM2Qi0WKr4NsPdQ> 1796 ;
+    <http://webprotege.stanford.edu/Rz9ioIbXj0dmPUWpgiDiDvP> <http://webprotege.stanford.edu/RoCpelg33TXlDPT4Z1kLNUu> ;
+    :eventSubject <http://webprotege.stanford.edu/Rzym3LdFLmzamWqi0acmgdu> ;
+    :eventField <http://webprotege.stanford.edu/RNz4vNQl8WlYDHHRg4AARdW> ;
+    <http://webprotege.stanford.edu/RFVrpD35X8bYPg5mmGzG5gb> <http://webprotege.stanford.edu/RVopWDsmnO8vtcUUvWgJO9Y> .
+
+:JestyCowpox1774
+    a owl:NamedIndividual ;
+    a :MedicalMilestone ;
+    rdfs:label "Jesty cowpox vaccination"@en ;
+    rdfs:label "Вакцинація Джесті коров’ячою віспою"@uk ;
+    dct:source <https://www.who.int/news-room/spotlight/history-of-vaccination/a-brief-history-of-vaccination> ;
+    <http://webprotege.stanford.edu/RcN54lBIbM2Qi0WKr4NsPdQ> 1774 ;
+    <http://webprotege.stanford.edu/Rz9ioIbXj0dmPUWpgiDiDvP> <http://webprotege.stanford.edu/RoCpelg33TXlDPT4Z1kLNUu> ;
+    :eventSubject :CowpoxVaccination ;
+    :eventField <http://webprotege.stanford.edu/RNz4vNQl8WlYDHHRg4AARdW> ;
+    <http://webprotege.stanford.edu/RFVrpD35X8bYPg5mmGzG5gb> :BenjaminJesty .
+
+:MontaguVariolation1721
+    a owl:NamedIndividual ;
+    a :MedicalMilestone ;
+    rdfs:label "Montagu promotes variolation in Europe"@en ;
+    rdfs:label "Поширення варіоляції Монтегю в Європі"@uk ;
+    dct:source <https://www.who.int/news-room/spotlight/history-of-vaccination/a-brief-history-of-vaccination> ;
+    <http://webprotege.stanford.edu/RcN54lBIbM2Qi0WKr4NsPdQ> 1721 ;
+    <http://webprotege.stanford.edu/Rz9ioIbXj0dmPUWpgiDiDvP> <http://webprotege.stanford.edu/RoCpelg33TXlDPT4Z1kLNUu> ;
+    :eventSubject :Variolation ;
+    :eventField <http://webprotege.stanford.edu/RNz4vNQl8WlYDHHRg4AARdW> ;
+    <http://webprotege.stanford.edu/RFVrpD35X8bYPg5mmGzG5gb> :MaryWortleyMontagu .
+
+:RabiesVaccination1885
+    a owl:NamedIndividual ;
+    a :MedicalMilestone ;
+    rdfs:label "First human rabies vaccination by the Pasteur team"@en ;
+    rdfs:label "Перша вакцинація людини проти сказу командою Пастера"@uk ;
+    dct:source <https://www.pasteur.fr/en/whats-new/latest-news/news/history-first-rabies-vaccination-1885> ;
+    <http://webprotege.stanford.edu/RcN54lBIbM2Qi0WKr4NsPdQ> 1885 ;
+    <http://webprotege.stanford.edu/Rz9ioIbXj0dmPUWpgiDiDvP> <http://webprotege.stanford.edu/R266tElyppXfzNgZ19sI94Y> ;
+    :eventSubject :RabiesVaccine ;
+    :eventField <http://webprotege.stanford.edu/RNz4vNQl8WlYDHHRg4AARdW> ;
+    :eventField :Immunology ;
+    <http://webprotege.stanford.edu/RFVrpD35X8bYPg5mmGzG5gb> <http://webprotege.stanford.edu/RaPOS6Heaih3BBpYgzUqxwd> ;
+    <http://webprotege.stanford.edu/RFVrpD35X8bYPg5mmGzG5gb> :JacquesJosephGrancher .
+
+:InstitutPasteurInauguration
+    a owl:NamedIndividual ;
+    a :MedicalMilestone ;
+    rdfs:label "Inauguration of the Institut Pasteur"@en ;
+    rdfs:label "Урочисте відкриття Інституту Пастера"@uk ;
+    dct:source <https://www.pasteur.fr/en/whats-new/latest-news/news/history-first-rabies-vaccination-1885> ;
+    <http://webprotege.stanford.edu/RcN54lBIbM2Qi0WKr4NsPdQ> 1888 ;
+    <http://webprotege.stanford.edu/Rz9ioIbXj0dmPUWpgiDiDvP> <http://webprotege.stanford.edu/R266tElyppXfzNgZ19sI94Y> ;
+    :involvedInstitution :InstitutPasteur .
+

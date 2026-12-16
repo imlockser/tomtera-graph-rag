@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+.ruff_cache/
+/.deepeval/
+/evals/data/
+/mlartifacts/
+/mlflow.db
+/mlflow.db-*
+/mlruns/

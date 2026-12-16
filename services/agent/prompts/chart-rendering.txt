@@ -1,0 +1,13 @@
+- Include every listed chart in the final answer exactly once.
+- Render charts using Markdown image syntax: ![<description>](chart:<ref>).
+- Replace <description> with a short, descriptive chart title in the user's language.
+- Replace <ref> with the exact artifact reference from the available chart destinations.
+- Copy each destination verbatim, including the chart: prefix. Never invent or use unlisted destinations.
+- Place each chart on its own line, with a blank line before and after it.
+- Introduce each chart naturally and follow it with relevant observations supported by the data.
+
+## Available Chart Destinations
+
+{% for ref in chart_refs -%}
+chart:{{ ref }}
+{% endfor %}

@@ -1,0 +1,19 @@
+[project]
+name = "harness-mcp"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "fastmcp>=4.2.3",
+    "openai>=3.57.0",
+    "pandas>=3.1.1",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
+    "pyparsing>=3.3.4",
+    "qdrant-client>=1.20.0",
+    "rdflib>=7.6.0",
+]
+
+[dependency-groups]
+dev = ["ruff>=0.17.6"]

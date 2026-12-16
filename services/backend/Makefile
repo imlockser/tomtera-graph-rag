@@ -1,0 +1,16 @@
+.PHONY: test-unit test-component test-integration test-e2e test-all
+
+test-unit:
+	go test ./cmd/... ./internal/...
+
+test-component:
+	go test ./tests/component/...
+
+test-integration:
+	go test -count=1 ./tests/integration/...
+
+test-e2e:
+	go test -count=1 ./tests/e2e/...
+
+test-all:
+	go test -count=1 ./...

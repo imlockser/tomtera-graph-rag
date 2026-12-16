@@ -1,0 +1,24 @@
+[project]
+name = "agent"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.14"
+dependencies = [
+    "boto3>=1.44.9",
+    "botocore>=1.44.9",
+    "dbos>=3.6.0",
+    "deepeval>=4.3.6",
+    "fastmcp>=4.2.3",
+    "jsonschema>=4.26.0",
+    "litellm==1.113.4",
+    "mcp>=2.3.0",
+    "mlflow==3.18.1",
+    "openai>=3.57.0",
+    "pandas>=3.1.1",
+    "pydantic>=2.14.4",
+    "pydantic-settings>=2.16.3",
+]
+
+[dependency-groups]
+dev = ["ruff>=0.17.6"]
